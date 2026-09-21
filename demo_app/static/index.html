@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Demo App — Sign in</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="card">
+  <h1>Sign in</h1>
+  <p class="sub">Demo application under test</p>
+  <div id="banner" hidden></div>
+  <form id="loginForm" novalidate>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" data-drift-id="fld_user_v2" name="username" type="text" autocomplete="off">
+      <span class="error" data-error-for="username" hidden></span>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" data-drift-id="fld_pwd_v2" data-testid="password-input" name="password" type="password">
+      <span class="error" data-error-for="password" hidden></span>
+    </div>
+    <button id="signIn" data-drift-id="btn_signin_v2" type="submit">Sign in</button>
+  </form>
+  <nav style="margin-top:18px"><a href="register.html">Create an account</a></nav>
+</div>
+<script src="app.js"></script>
+<script>
+applyDrift();
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = document.querySelector('[name=username]').value.trim();
+  const p = document.querySelector('[name=password]').value;
+  const b = document.getElementById('banner');
+  const err = n => { const s = document.querySelector(`[data-error-for="${n}"]`);
+                     s.textContent = `${n === 'username' ? 'Username' : 'Password'} is required`; s.hidden = false; };
+  document.querySelectorAll('.error').forEach(s => s.hidden = true);
+  if (!u) return err('username');
+  if (!p) return err('password');
+  if (u === 'demo.user' && p === 'Passw0rd123') { location.href = 'profile.html'; return; }
+  b.className = 'banner bad'; b.textContent = 'Invalid username or password'; b.hidden = false;
+});
+</script></body></html>

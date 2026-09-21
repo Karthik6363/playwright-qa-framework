@@ -1,0 +1,55 @@
+{
+  "login": {
+    "path": "index.html",
+    "fields": {
+      "username": {
+        "type": "text", "label": "Username",
+        "locator": { "id": "username", "label": "Username" }
+      },
+      "password": {
+        "type": "password", "label": "Password",
+        "locator": { "testid": "password-input", "id": "password", "label": "Password" }
+      }
+    },
+    "submit": { "id": "signIn", "role": ["button", "Sign in"] }
+  },
+
+  "register": {
+    "path": "register.html",
+    "fields": {
+      "fullName": {
+        "type": "text", "label": "Full Name",
+        "locator": { "id": "fullName", "label": "Full Name" }
+      },
+      "email": {
+        "type": "text", "label": "Email Address",
+        "locator": { "testid": "email-input", "id": "email", "label": "Email Address" }
+      },
+      "password": {
+        "type": "password", "label": "Password",
+        "locator": { "id": "password", "label": "Password" }
+      },
+      "confirmPassword": {
+        "type": "password", "label": "Confirm Password",
+        "locator": { "id": "confirmPassword", "label": "Confirm Password" }
+      },
+      "phone": {
+        "type": "text", "label": "Phone Number",
+        "locator": { "id": "phone", "label": "Phone Number" }
+      },
+      "country": {
+        "type": "select", "label": "Country",
+        "locator": { "id": "country", "label": "Country" }
+      },
+      "dob": {
+        "type": "date", "label": "Date of Birth",
+        "locator": { "id": "dob", "label": "Date of Birth" }
+      },
+      "terms": {
+        "type": "checkbox", "label": "I accept the terms and conditions",
+        "locator": { "id": "terms", "label": "I accept the terms and conditions" }
+      }
+    },
+    "submit": { "id": "createAccount", "role": ["button", "Create account"] }
+  }
+}

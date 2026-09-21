@@ -1,0 +1,54 @@
+{
+  "_comment": [
+    "Every case starts from a fully valid form and then breaks exactly ONE thing.",
+    "A negative test that submits an empty form passes for the wrong reason: it",
+    "cannot tell you the rule works, only that something was missing. Each case",
+    "therefore asserts both that the expected message appears AND that no other",
+    "field reported an error.",
+    "'also' keeps a dependent field consistent so the case stays single-fault -",
+    "changing 'password' without it would additionally trip 'passwords do not match'.",
+    "Where a rule genuinely cascades, 'also_errors' declares the extra messages",
+    "explicitly. The guard stays strict; the data carries the exception."
+  ],
+
+  "valid_baseline": {
+    "fullName": "Karthik Kumar",
+    "email": "karthik@example.com",
+    "password": "Passw0rd123",
+    "confirmPassword": "Passw0rd123",
+    "phone": "9876543210",
+    "country": "IN",
+    "dob": "1998-05-14",
+    "terms": true
+  },
+
+  "cases": [
+    { "id": "fullname_empty",       "field": "fullName",        "value": "",             "expected_error": "Full name is required" },
+    { "id": "fullname_digits",      "field": "fullName",        "value": "Karthik123",   "expected_error": "Full name may contain letters and spaces only" },
+    { "id": "fullname_too_short",   "field": "fullName",        "value": "Ka",           "expected_error": "Full name must be at least 3 characters" },
+
+    { "id": "email_empty",          "field": "email",           "value": "",             "expected_error": "Email is required" },
+    { "id": "email_malformed",      "field": "email",           "value": "not-an-email", "expected_error": "Enter a valid email address" },
+    { "id": "email_no_tld",         "field": "email",           "value": "user@host",    "expected_error": "Enter a valid email address" },
+
+    { "id": "password_empty",       "field": "password",        "value": "",             "also": { "confirmPassword": "" },           "expected_error": "Password is required",
+      "also_errors": { "confirmPassword": "Confirm your password" },
+      "why": "an empty password cannot have a matching confirmation - this case is genuinely two-fault, and says so rather than loosening the guard" },
+    { "id": "password_too_short",   "field": "password",        "value": "Pass1",        "also": { "confirmPassword": "Pass1" },      "expected_error": "Password must be at least 8 characters" },
+    { "id": "password_no_digit",    "field": "password",        "value": "passwordonly", "also": { "confirmPassword": "passwordonly" }, "expected_error": "Password must contain a letter and a number" },
+
+    { "id": "confirm_mismatch",     "field": "confirmPassword", "value": "Different123", "expected_error": "Passwords do not match" },
+
+    { "id": "phone_empty",          "field": "phone",           "value": "",             "expected_error": "Phone number is required" },
+    { "id": "phone_too_short",      "field": "phone",           "value": "12345",        "expected_error": "Phone number must be exactly 10 digits" },
+    { "id": "phone_alphanumeric",   "field": "phone",           "value": "98765abcde",   "expected_error": "Phone number must be exactly 10 digits" },
+
+    { "id": "country_unselected",   "field": "country",         "value": "",             "expected_error": "Select a country" },
+
+    { "id": "dob_empty",            "field": "dob",             "value": "",             "expected_error": "Date of birth is required" },
+    { "id": "dob_in_future",        "field": "dob",             "value": "2099-01-01",   "expected_error": "Date of birth cannot be in the future" },
+    { "id": "dob_under_age",        "field": "dob",             "value": "2015-01-01",   "expected_error": "You must be at least 18 years old" },
+
+    { "id": "terms_unchecked",      "field": "terms",           "value": false,          "expected_error": "You must accept the terms" }
+  ]
+}

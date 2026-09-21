@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Demo App — Create account</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="card">
+  <h1>Create account</h1>
+  <p class="sub">Every field below is validated independently</p>
+  <div id="banner" hidden></div>
+  <form id="registerForm" novalidate>
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" data-drift-id="reg_fullname_v2" name="fullName" type="text">
+      <span class="error" data-error-for="fullName" hidden></span>
+    </div>
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input id="email" data-drift-id="reg_email_v2" data-testid="email-input" name="email" type="text">
+      <span class="error" data-error-for="email" hidden></span>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" data-drift-id="reg_pwd_v2" name="password" type="password">
+      <span class="error" data-error-for="password" hidden></span>
+    </div>
+    <div class="field">
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" data-drift-id="reg_pwd2_v2" name="confirmPassword" type="password">
+      <span class="error" data-error-for="confirmPassword" hidden></span>
+    </div>
+    <div class="field">
+      <label for="phone">Phone Number</label>
+      <input id="phone" data-drift-id="reg_phone_v2" name="phone" type="text">
+      <span class="error" data-error-for="phone" hidden></span>
+    </div>
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" data-drift-id="reg_country_v2" name="country">
+        <option value="">Select a country</option>
+        <option value="IN">India</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+      </select>
+      <span class="error" data-error-for="country" hidden></span>
+    </div>
+    <div class="field">
+      <label for="dob">Date of Birth</label>
+      <input id="dob" data-drift-id="reg_dob_v2" name="dob" type="date">
+      <span class="error" data-error-for="dob" hidden></span>
+    </div>
+    <div class="field inline">
+      <input id="terms" data-drift-id="reg_terms_v2" name="terms" type="checkbox">
+      <label for="terms">I accept the terms and conditions</label>
+    </div>
+    <span class="error" data-error-for="terms" hidden></span>
+    <button id="createAccount" data-drift-id="reg_submit_v2" type="submit">Create account</button>
+  </form>
+  <nav style="margin-top:18px"><a href="index.html">Back to sign in</a></nav>
+</div>
+<script src="app.js"></script>
+<script>
+applyDrift();
+document.getElementById('registerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const b = document.getElementById('banner');
+  if (validate()) { b.className = 'banner ok'; b.textContent = 'Account created successfully'; b.hidden = false; }
+  else { b.hidden = true; }
+});
+</script></body></html>
