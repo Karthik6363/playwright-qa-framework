@@ -1,5 +1,7 @@
 # Playwright QA Framework
 
+![tests](https://github.com/Karthik6363/playwright-qa-framework/actions/workflows/tests.yml/badge.svg)
+
 A working UI test framework in Python, built around four ideas that matter more
 than the number of tests you can write with it:
 
